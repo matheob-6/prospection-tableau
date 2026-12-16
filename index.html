@@ -210,7 +210,7 @@ function apercu(){const C=D.chiffres,t=k=>RES.reduce((a,r)=>a+C[r][k],0);
   $("#axe").innerHTML=`<span>${fr(jours[0])}</span><span>${fr(jours[15])}</span><span>aujourd'hui</span>`;
   const et=[["Contactés",contactes],["Invitations acceptées",acc],["Relancés",t("relances")],["Ont répondu",rep]];
   $("#entonnoir").innerHTML=et.map(([l,v])=>`<div class="e"><span>${l}</span><div style="background:var(--fond);border-radius:6px"><div class="b" style="width:${contactes?Math.max(2,v*100/contactes):0}%"></div></div><b class="num">${v}</b></div>`).join("")+(contactes?"":`<p class="note">Les premiers messages partent après la chauffe des comptes (Instagram le ${fr(premierEnvoi("instagram"))}, LinkedIn le ${fr(premierEnvoi("linkedin"))}, TikTok le ${fr(premierEnvoi("tiktok"))}).</p>`);
-  $("#reponses").innerHTML=D.reponses.length?`<table><thead><tr><th>Quand</th><th>Réseau</th><th>Prospect</th><th>Ce qu'il a fait</th></tr></thead><tbody>${D.reponses.map(s=>`<tr><td>${fr(s.repondu_le||s.accepte_le)}</td><td>${NOMS[s.reseau]}</td><td><b>${esc(s.nom)}</b></td><td>${s.reponse?"« "+esc(s.reponse.slice(0,180))+" »":"A accepté l'invitation"}</td></tr>`).join("")}</tbody></table>`:`<div class="vide">Pas encore de réponse. Tu es aussi prévenu sur Telegram dès qu'un prospect répond.</div>`}
+  $("#reponses").innerHTML=D.reponses.length?`<table><thead><tr><th>Quand</th><th>Réseau</th><th>Prospect</th><th>Ce qu'il a fait</th></tr></thead><tbody>${D.reponses.map(s=>`<tr><td>${fr(s.repondu_le||s.accepte_le)}</td><td>${NOMS[s.reseau]}</td><td><b>${esc(s.nom)}</b></td><td>${s.reponse?"« "+esc(s.reponse.slice(0,180))+" »":"A accepté l'invitation"}</td></tr>`).join("")}</tbody></table>`:`<div class="vide">Pas encore de réponse. Mathéo est prévenu sur Telegram dès qu'un prospect répond.</div>`}
 function premierEnvoi(r){const q=(D.comptes[r]||{}).quotas||[];const x=q.find(x=>x.quota>0);if(x)return x.date;const c=D.comptes[r]||{};if(!c.chauffe_debut)return"";const d=new Date(c.chauffe_debut+"T12:00");d.setDate(d.getDate()+(c.chauffe_jours||0));return jourLocal(d)}
 
 function tableEnvois(j,modifiable){if(!j||!j.envois.length)return `<div class="vide">Aucun message prévu.</div>`;
@@ -274,7 +274,7 @@ async function exclure(ids,ex){try{await api("/api/prospect",{ids,exclu:ex});toa
 $("#lignes").addEventListener("click",e=>{const b=e.target.closest("[data-excl]");if(b){const[id,ex]=b.dataset.excl.split("|");exclure([id],ex==="1")}});
 $("#excl-sel").onclick=()=>sel.size&&exclure([...sel],true);$("#incl-sel").onclick=()=>sel.size&&exclure([...sel],false);
 
-if(LIGNE){document.body.classList.add("lecture");document.querySelectorAll('nav a[data-v="journal"]').forEach(a=>a.remove());
+if(LIGNE){document.body.classList.add("lecture");document.querySelector('[data-vue="apercu"] .sous').textContent="Tous les réseaux, depuis le début. Données mises à jour toutes les 20 minutes en semaine.";document.querySelector('[data-vue="reglages"] .sous').textContent="Les réglages actuels du robot. Ils se changent sur le PC de Mathéo.";document.querySelectorAll('nav a[data-v="journal"]').forEach(a=>a.remove());
   const ouvrir=async mot=>{try{DATA=await dechiffrer(mot);sessionStorage.setItem("tdb-mdp",mot);$("#verrou").remove();vue();charger()}catch(e){$("#verrou-err").textContent="Mot de passe incorrect."}};
   $("#verrou-form").addEventListener("submit",e=>{e.preventDefault();ouvrir($("#verrou-mdp").value)});
   const m=sessionStorage.getItem("tdb-mdp");if(m)ouvrir(m)}else{$("#verrou").remove();
