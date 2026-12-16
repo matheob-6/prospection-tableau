@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospection réseaux · TonIAssistant</title>
+<style>
+:root{--bleu:#2152ff;--encre:#0a1020;--gris:#4b5670;--fond:#f3f6fd;--blanc:#fff;--ligne:#e2e7f3;--vert:#12805c;--rouge:#c4352b;--orange:#b25e00;
+--li:#2152ff;--ig:#d62976;--tt:#0a1020;--r:12px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--encre);background:linear-gradient(to right,var(--blanc) 232px,var(--fond) 232px);display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+nav{background:var(--blanc);border-right:1px solid var(--ligne);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.marque{font-weight:700;font-size:17px;padding:4px 10px 18px}.marque .ia{color:var(--bleu)}
+.marque small{display:block;font-weight:500;font-size:12.5px;color:var(--gris);margin-top:2px}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--gris);text-decoration:none;font-weight:550}
+nav a:hover{background:var(--fond);color:var(--encre)}nav a.actif{background:#e8edff;color:var(--bleu)}
+nav a svg{width:18px;height:18px;flex:none}
+nav .pied{margin-top:auto;font-size:12.5px;color:var(--gris);padding:10px}
+main{padding:28px 34px 60px;max-width:1240px;width:100%}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 14px}.sous{color:var(--gris);margin:0 0 22px}
+section[data-vue]{display:none}section[data-vue].visible{display:block}
+.grille{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1.4fr 1fr}
+.carte{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);padding:18px 20px}
+.kpi .l{color:var(--gris);font-size:13px;font-weight:550}.kpi .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi .d{font-size:12.5px;color:var(--gris)}
+.res{display:flex;align-items:center;gap:10px;margin-bottom:12px}.res b{font-size:15.5px}
+.pastille{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.p-linkedin{background:var(--li)}.p-instagram{background:var(--ig)}.p-tiktok{background:var(--tt)}
+.etiq{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--fond);color:var(--gris);white-space:nowrap}
+.etiq.ok{background:#e3f5ee;color:var(--vert)}.etiq.ko{background:#fbe9e7;color:var(--rouge)}.etiq.att{background:#fff3e0;color:var(--orange)}.etiq.bleu{background:#e8edff;color:var(--bleu)}
+.ligne{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--ligne);font-size:14px}.ligne:first-of-type{border-top:0}
+.ligne span:first-child{color:var(--gris)}.ligne b{font-variant-numeric:tabular-nums}
+.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:10px}
+.cal div{height:26px;border-radius:5px;background:var(--fond);font-size:11px;display:grid;place-items:center;color:var(--gris);font-variant-numeric:tabular-nums}
+.cal div.on{background:var(--bleu);color:#fff;font-weight:700}.cal-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--gris);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12.5px;color:var(--gris);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--ligne);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--ligne);vertical-align:top}tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+.btn{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--ligne);background:var(--blanc);color:var(--encre);border-radius:9px;padding:7px 13px;cursor:pointer}
+.btn:hover{border-color:#c5cde3}.btn.prim{background:var(--bleu);border-color:var(--bleu);color:#fff}.btn.prim:hover{background:#1a44e0}
+.btn.petit{font-size:13px;padding:4px 10px}.btn.rouge{color:var(--rouge)}
+input,select,textarea{font:inherit;font-size:14px;border:1px solid var(--ligne);border-radius:9px;padding:7px 10px;background:var(--blanc);color:var(--encre)}
+input:focus,select:focus,textarea:focus{outline:2px solid #bcd0ff;border-color:var(--bleu)}
+textarea{width:100%;min-height:120px;resize:vertical;line-height:1.5}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.filtres input[type=search]{flex:1;min-width:220px}
+.champ{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--gris);font-weight:550}
+.champs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.bascule{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-weight:600;font-size:14px}
+.bascule input{appearance:none;width:40px;height:23px;border-radius:99px;background:#cfd6e6;position:relative;cursor:pointer;border:0;padding:0;transition:background .15s}
+.bascule input::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .15s}
+.bascule input:checked{background:var(--vert)}.bascule input:checked::after{transform:translateX(17px)}
+.jours{display:flex;gap:5px}.jours label{display:grid;place-items:center;width:34px;height:32px;border:1px solid var(--ligne);border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;color:var(--gris)}
+.jours input{display:none}.jours input:checked+span{color:#fff}.jours label:has(input:checked){background:var(--bleu);border-color:var(--bleu);color:#fff}
+.mode{display:flex;gap:6px;margin:10px 0}.mode label{flex:1;border:1px solid var(--ligne);border-radius:9px;padding:9px 11px;cursor:pointer;font-size:13.5px}
+.mode label:has(input:checked){border-color:var(--bleu);background:#f2f5ff}.mode input{margin-right:6px}
+.note{font-size:13px;color:var(--gris)}.vide{color:var(--gris);text-align:center;padding:26px 10px}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--encre);color:#fff;padding:11px 16px;border-radius:10px;font-weight:600;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.barres{display:flex;align-items:flex-end;gap:3px;height:170px;padding-top:10px}
+.barres .col{flex:1;display:flex;flex-direction:column-reverse;gap:1px;height:100%;position:relative}
+.barres .col div{border-radius:2px}.barres .col:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--encre);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:pre;z-index:2}
+.axe{display:flex;justify-content:space-between;font-size:11.5px;color:var(--gris);margin-top:6px}
+.legende{display:flex;gap:14px;font-size:12.5px;color:var(--gris)}.legende i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.entonnoir .e{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.entonnoir .b{height:22px;border-radius:6px;background:var(--bleu)}.entonnoir .e span:first-child{color:var(--gris)}
+.journal{font:12.5px/1.6 ui-monospace,Consolas,monospace;background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);padding:14px 16px;white-space:pre-wrap;max-height:520px;overflow:auto}
+.texte-envoi{color:var(--gris);font-size:13px;max-width:460px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:13px;color:var(--gris)}
+a.lien{color:var(--bleu);text-decoration:none;font-weight:600}a.lien:hover{text-decoration:underline}
+body.lecture [data-sauver],body.lecture #sauver-paliers,body.lecture #sauver-messages,body.lecture [data-excl],body.lecture [data-envoi],body.lecture [data-reprendre],body.lecture #excl-sel,body.lecture #incl-sel,body.lecture #nb-sel,body.lecture #tout-sel,body.lecture #lignes input[type=checkbox]{display:none}
+body.lecture #reglages input,body.lecture #reglages select,body.lecture #messages textarea,body.lecture #messages input{pointer-events:none;background:var(--fond)}
+.bandeau{display:none}body.lecture .bandeau{display:block;background:#e8edff;color:var(--bleu);font-weight:600;font-size:13.5px;padding:9px 14px;border-radius:9px;margin-bottom:18px}
+#verrou{position:fixed;inset:0;background:var(--fond);display:grid;place-items:center;z-index:9;padding:20px}
+#verrou form{background:var(--blanc);border:1px solid var(--ligne);border-radius:14px;padding:28px;width:min(380px,100%);display:grid;gap:12px}
+#verrou h1{font-size:20px}#verrou input{font-size:16px;padding:10px 12px}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+@media (max-width:760px){body{grid-template-columns:1fr;background:var(--fond)}nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}nav .marque,nav .pied{display:none}main{padding:18px 14px}.champs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="marque">Ton<span class="ia">IA</span>ssistant<small>Robot de prospection réseaux</small></div>
+  <a href="#apercu" data-v="apercu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Vue d'ensemble</a>
+  <a href="#jour" data-v="jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Envois et planning</a>
+  <a href="#prospects" data-v="prospects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.3.2 4 1.8 4.5 4.5"/></svg>Prospects</a>
+  <a href="#reglages" data-v="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Rythme d'envoi</a>
+  <a href="#messages" data-v="messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
+  <a href="#journal" data-v="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Journal du robot</a>
+  <div class="pied" id="maj">…</div>
+</nav>
+<main>
+<div class="bandeau">Version en ligne, en lecture seule, mise à jour toutes les 20 minutes en semaine. Les réglages se changent sur le PC de Mathéo.</div>
+
+<section data-vue="apercu">
+  <h1>Vue d'ensemble</h1><p class="sous">Tous les réseaux, depuis le début. Mis à jour toutes les minutes.</p>
+  <div class="grille g4" id="kpis"></div>
+  <div class="grille g3" id="cartes-res" style="margin-top:16px"></div>
+  <div class="grille g2" style="margin-top:16px">
+    <div class="carte"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2>Messages envoyés, 30 derniers jours</h2><div class="legende"><span><i style="background:var(--li)"></i>LinkedIn</span><span><i style="background:var(--ig)"></i>Instagram</span><span><i style="background:var(--tt)"></i>TikTok</span></div></div>
+      <div class="barres" id="barres"></div><div class="axe" id="axe"></div></div>
+    <div class="carte"><h2>Entonnoir</h2><div class="entonnoir" id="entonnoir"></div></div>
+  </div>
+  <div class="carte" style="margin-top:16px"><h2>Dernières réponses et invitations acceptées</h2><div id="reponses"></div></div>
+</section>
+
+<section data-vue="jour">
+  <h1>Envois et planning</h1><p class="sous">La liste du jour est préparée chaque matin à 8 h 15. Le robot envoie un message toutes les 15 à 40 minutes, de 9 h à 18 h, du lundi au vendredi.</p>
+  <div class="carte"><h2 id="titre-jour">Aujourd'hui</h2><div id="envois"></div></div>
+  <div class="carte" style="margin-top:16px"><h2>Les 14 prochains jours</h2><p class="note" style="margin-top:-8px">Nombre de messages prévus par réseau et par jour, d'après les réglages de « Rythme d'envoi ».</p><div id="planning"></div></div>
+  <div class="carte" style="margin-top:16px"><h2>Jours précédents</h2><div id="historique"></div></div>
+</section>
+
+<section data-vue="prospects">
+  <h1>Prospects</h1><p class="sous" id="sous-prospects"></p>
+  <div class="carte">
+    <div class="filtres">
+      <input type="search" id="f-q" placeholder="Rechercher un nom, une ville, un contact…">
+      <select id="f-secteur"><option value="">Tous les secteurs</option></select>
+      <select id="f-ville"><option value="">Toutes les villes</option></select>
+      <select id="f-reseau"><option value="">Tous les réseaux</option><option value="linkedin">Avec LinkedIn</option><option value="instagram">Avec Instagram</option><option value="tiktok">Avec TikTok</option></select>
+      <select id="f-statut"><option value="">Tous les statuts</option><option value="a_contacter">À contacter</option><option value="contacte">Contacté</option><option value="repondu">A répondu</option><option value="exclu">Exclu</option></select>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="note" id="nb-sel">0 sélectionné</span><button class="btn petit rouge" id="excl-sel">Exclure la sélection</button><button class="btn petit" id="incl-sel">Remettre la sélection</button></div>
+    <div style="overflow-x:auto"><table><thead><tr><th><input type="checkbox" id="tout-sel"></th><th>Prospect</th><th>Ville</th><th>Secteur</th><th>Réseaux</th><th>Statut</th><th></th></tr></thead><tbody id="lignes"></tbody></table></div>
+    <div class="pagination"><span id="pg-info"></span><button class="btn petit" id="pg-prec">Précédent</button><button class="btn petit" id="pg-suiv">Suivant</button></div>
+  </div>
+</section>
+
+<section data-vue="reglages">
+  <h1>Rythme d'envoi</h1><p class="sous">Chaque changement est appliqué dès la prochaine liste du jour (le lendemain matin). Une copie des anciens réglages est gardée.</p>
+  <div class="grille g3" id="regl-res"></div>
+  <div class="carte" style="margin-top:16px">
+    <h2>Mode automatique : la montée en puissance</h2>
+    <p class="note" style="margin-top:-6px">Après la chauffe, chaque compte suit ces paliers, sauf si tu règles son nombre à la main ci-dessus. Semaine 1 = première semaine après la chauffe. « 3 jours » = lundi, mercredi, vendredi.</p>
+    <table style="max-width:560px"><thead><tr><th>Jusqu'à la semaine</th><th>Messages par jour</th><th>Jours par semaine</th></tr></thead><tbody id="paliers"></tbody></table>
+    <div style="display:flex;gap:14px;align-items:end;margin-top:14px;flex-wrap:wrap">
+      <label class="champ">Plafond par jour et par réseau (sécurité)<input type="number" id="plafond" min="0" max="30" style="width:120px"></label>
+      <button class="btn prim" id="sauver-paliers">Enregistrer les paliers</button>
+    </div>
+  </div>
+</section>
+
+<section data-vue="messages">
+  <h1>Messages</h1><p class="sous">Textes envoyés par le robot. {nom} est remplacé par le nom du cabinet. Vouvoiement, court, jamais de prix.</p>
+  <div class="carte">
+    <label class="champ">Premier message (médical)<textarea id="m-premier"></textarea></label>
+    <label class="champ" style="margin-top:14px">Relance (médical)<textarea id="m-relance" style="min-height:90px"></textarea></label>
+    <div style="display:flex;gap:14px;align-items:end;margin-top:14px;flex-wrap:wrap">
+      <label class="champ">Relancer après (jours sans réponse)<input type="number" id="m-delai" min="1" max="60" style="width:120px"></label>
+      <button class="btn prim" id="sauver-messages">Enregistrer les messages</button>
+    </div>
+  </div>
+</section>
+
+<section data-vue="journal">
+  <h1>Journal du robot</h1><p class="sous">Les 60 dernières actions.</p>
+  <div class="journal" id="log"></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="verrou"><form id="verrou-form"><div class="marque" style="padding:0">Ton<span class="ia">IA</span>ssistant</div><h1>Robot de prospection réseaux</h1><label class="champ">Mot de passe<input type="password" id="verrou-mdp" autocomplete="current-password" autofocus></label><button class="btn prim" type="submit">Ouvrir le tableau de bord</button><span class="note" id="verrou-err"></span></form></div>
+
+<script>
+const NOMS={linkedin:"LinkedIn",instagram:"Instagram",tiktok:"TikTok"},INIT={linkedin:"in",instagram:"IG",tiktok:"TT"},RES=["linkedin","instagram","tiktok"];
+const jourLocal=d=>d.toLocaleDateString("sv-SE");
+const JS=["L","M","M","J","V"];let D=null,page=0,sel=new Set();
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fr=d=>d?new Date(d+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}):"";
+const pct=(a,b)=>b?Math.round(a*100/b)+" %":"–";
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+const LIGNE=!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);let DATA=null;
+async function api(u,b){if(LIGNE)return apiLigne(u,b);const r=await fetch(u,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.erreur||"erreur");return j}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dechiffrer(mot){const r=await fetch("donnees.json?t="+Date.now(),{cache:"no-store"});const e=await r.json();
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(mot),"PBKDF2",false,["deriveKey"]);
+  const cle=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(e.sel),iterations:e.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(e.iv)},cle,b64(e.data))))}
+async function apiLigne(u,b){if(b)throw new Error("modifiable seulement sur le PC de Mathéo");
+  if(u.startsWith("/api/tout")){try{DATA=await dechiffrer(sessionStorage.getItem("tdb-mdp")||"")}catch(e){}return DATA}
+  const q=new URLSearchParams(u.split("?")[1]||""),t=(q.get("q")||"").toLowerCase().trim(),page=+(q.get("page")||0);
+  const L=(DATA.liste_prospects||[]).filter(p=>(!t||[p.nom,p.contact,p.ville,p.secteur].join(" ").toLowerCase().includes(t))&&(!q.get("secteur")||p.secteur===q.get("secteur"))&&(!q.get("ville")||(p.ville||"").toUpperCase()===q.get("ville"))&&(!q.get("reseau")||p[q.get("reseau")])&&(!q.get("statut")||p.statut===q.get("statut")));
+  return{total:L.length,page,lignes:L.slice(page*50,page*50+50).map(p=>({...p,exclu:p.statut==="exclu",linkedin:p.linkedin?"oui":"",instagram:p.instagram?"oui":"",tiktok:p.tiktok?"oui":""}))}}
+function vue(){const v=(location.hash||"#apercu").slice(1);document.querySelectorAll("section[data-vue]").forEach(s=>s.classList.toggle("visible",s.dataset.vue===v));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("actif",a.dataset.v===v));if(v==="prospects")chargerProspects()}
+addEventListener("hashchange",vue);
+
+async function charger(){D=await api("/api/tout");$("#maj").textContent="Mis à jour "+D.maintenant.slice(11);apercu();jour();reglages();messagesVue();$("#log").textContent=(D.journal||[]).slice().reverse().join("\n")||"Rien pour l'instant.";
+  if(!$("#f-secteur").options.length||$("#f-secteur").options.length<2){D.prospects.secteurs.forEach(s=>$("#f-secteur").add(new Option(s,s)));D.prospects.villes.forEach(s=>$("#f-ville").add(new Option(s,s)))}
+  $("#sous-prospects").textContent=`${D.prospects.total} prospects dans la liste, dont ${D.prospects.exclus} exclus. Avec un compte : LinkedIn ${D.prospects.avec.linkedin}, Instagram ${D.prospects.avec.instagram}, TikTok ${D.prospects.avec.tiktok}.`}
+
+function apercu(){const C=D.chiffres,t=k=>RES.reduce((a,r)=>a+C[r][k],0);
+  const contactes=t("contactes"),rep=t("reponses"),acc=t("acceptees"),inv=t("invitations");
+  const aujour=jourLocal(new Date()),auj=Object.values(D.par_jour[aujour]||{}).reduce((a,b)=>a+b,0);
+  $("#kpis").innerHTML=[["Prospects contactés",contactes,`dont ${auj} aujourd'hui`],["Invitations acceptées",acc,`sur ${inv} invitations LinkedIn (${pct(acc,inv)})`],["Réponses",rep,`taux de réponse ${pct(rep,contactes)}`],["Relances envoyées",t("relances"),`${t("impossibles")} prospects injoignables`]]
+    .map(([l,v,d])=>`<div class="carte kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+  $("#cartes-res").innerHTML=RES.map(r=>{const c=D.comptes[r]||{},e=c.etat||{},q=(c.quotas||[])[0]||{},ch=C[r];
+    const co=e.connecte?`<span class="etiq ok">Connecté</span>`:`<span class="etiq ko">Déconnecté</span>`;
+    const ph=c.actif===false?`<span class="etiq ko">Arrêté</span>`:c.pause_jusqu_au&&c.pause_jusqu_au>=aujour?`<span class="etiq att">En pause jusqu'au ${fr(c.pause_jusqu_au)}</span>`:(q.phase||"").startsWith("chauffe")?`<span class="etiq att">${esc(q.phase)}</span>`:`<span class="etiq bleu">${esc(q.phase||"")}</span>`;
+    return `<div class="carte"><div class="res"><div class="pastille p-${r}">${INIT[r]}</div><b>${NOMS[r]}</b><span style="margin-left:auto">${co}</span></div>
+      <div style="margin-bottom:10px">${ph}</div>
+      <div class="ligne"><span>Prévu aujourd'hui</span><b>${q.quota??0} message${q.quota>1?"s":""}</b></div>
+      <div class="ligne"><span>Contactés</span><b>${ch.contactes}</b></div>
+      ${r==="linkedin"?`<div class="ligne"><span>Invitations acceptées</span><b>${ch.acceptees} / ${ch.invitations}</b></div>`:""}
+      <div class="ligne"><span>Réponses</span><b>${ch.reponses} (${pct(ch.reponses,ch.contactes)})</b></div>
+      <div class="cal">${(c.quotas||[]).map(x=>`<div class="${x.quota?"on":""}" title="${fr(x.date)} : ${x.quota} · ${esc(x.phase)}">${x.quota||"·"}</div>`).join("")}</div>
+      <div class="cal-l"><span>aujourd'hui</span><span>dans 14 jours</span></div></div>`}).join("");
+  const jours=[...Array(30)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return jourLocal(d)});
+  const max=Math.max(1,...jours.map(d=>Object.values(D.par_jour[d]||{}).reduce((a,b)=>a+b,0)));
+  $("#barres").innerHTML=jours.map(d=>{const v=D.par_jour[d]||{};const tot=RES.reduce((a,r)=>a+(v[r]||0),0);
+    return `<div class="col" data-t="${fr(d)} : ${tot}\n${RES.map(r=>NOMS[r]+" "+(v[r]||0)).join(" · ")}">${RES.map(r=>v[r]?`<div style="height:${v[r]*100/max}%;background:var(--${r==="linkedin"?"li":r==="instagram"?"ig":"tt"})"></div>`:"").join("")}</div>`}).join("");
+  $("#axe").innerHTML=`<span>${fr(jours[0])}</span><span>${fr(jours[15])}</span><span>aujourd'hui</span>`;
+  const et=[["Contactés",contactes],["Invitations acceptées",acc],["Relancés",t("relances")],["Ont répondu",rep]];
+  $("#entonnoir").innerHTML=et.map(([l,v])=>`<div class="e"><span>${l}</span><div style="background:var(--fond);border-radius:6px"><div class="b" style="width:${contactes?Math.max(2,v*100/contactes):0}%"></div></div><b class="num">${v}</b></div>`).join("")+(contactes?"":`<p class="note">Les premiers messages partent après la chauffe des comptes (Instagram le ${fr(premierEnvoi("instagram"))}, LinkedIn le ${fr(premierEnvoi("linkedin"))}, TikTok le ${fr(premierEnvoi("tiktok"))}).</p>`);
+  $("#reponses").innerHTML=D.reponses.length?`<table><thead><tr><th>Quand</th><th>Réseau</th><th>Prospect</th><th>Ce qu'il a fait</th></tr></thead><tbody>${D.reponses.map(s=>`<tr><td>${fr(s.repondu_le||s.accepte_le)}</td><td>${NOMS[s.reseau]}</td><td><b>${esc(s.nom)}</b></td><td>${s.reponse?"« "+esc(s.reponse.slice(0,180))+" »":"A accepté l'invitation"}</td></tr>`).join("")}</tbody></table>`:`<div class="vide">Pas encore de réponse. Tu es aussi prévenu sur Telegram dès qu'un prospect répond.</div>`}
+function premierEnvoi(r){const q=(D.comptes[r]||{}).quotas||[];const x=q.find(x=>x.quota>0);if(x)return x.date;const c=D.comptes[r]||{};if(!c.chauffe_debut)return"";const d=new Date(c.chauffe_debut+"T12:00");d.setDate(d.getDate()+(c.chauffe_jours||0));return jourLocal(d)}
+
+function tableEnvois(j,modifiable){if(!j||!j.envois.length)return `<div class="vide">Aucun message prévu.</div>`;
+  return `<table><thead><tr><th>#</th><th>Réseau</th><th>Prospect</th><th>Type</th><th>Message</th><th>Résultat</th>${modifiable?"<th></th>":""}</tr></thead><tbody>${j.envois.map(e=>{
+    const res=e.retire?`<span class="etiq">Retiré</span>`:e.fait?`<span class="etiq ${/envoye|invitation/.test(e.resultat)?"ok":/saute/.test(e.resultat)?"":"ko"}">${esc(e.resultat)}${e.quand?" · "+e.quand:""}</span>`:`<span class="etiq bleu">À envoyer</span>`;
+    return `<tr><td class="num">${e.n}</td><td>${NOMS[e.reseau]}</td><td><b>${esc(e.nom)}</b><div class="note">${esc(e.ville||"")} · ${esc(e.compte||"")}</div></td><td>${esc(e.type||"premier")}</td><td><div class="texte-envoi" title="${esc(e.texte)}">${esc(e.texte)}</div></td><td>${res}</td>
+    ${modifiable?`<td>${e.fait?"":`<button class="btn petit ${e.retire?"":"rouge"}" data-envoi="${j.fichier}|${e.n}|${e.retire?0:1}">${e.retire?"Remettre":"Retirer"}</button>`}</td>`:""}</tr>`}).join("")}</tbody></table>`}
+function jour(){const auj=jourLocal(new Date()),j=D.jours.find(x=>x.fichier===auj);
+  $("#titre-jour").textContent="Aujourd'hui, "+fr(auj);$("#envois").innerHTML=tableEnvois(j,true)+(D.prochain&&j?`<p class="note">Prochain envoi possible à partir de ${new Date(D.prochain*1000).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}.</p>`:"");
+  const dates=(D.comptes.linkedin?.quotas||[]).map(x=>x.date);
+  $("#planning").innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>Réseau</th>${dates.map(d=>`<th style="text-align:center">${fr(d).replace(".","")}</th>`).join("")}</tr></thead><tbody>${RES.map(r=>`<tr><td><b>${NOMS[r]}</b></td>${(D.comptes[r]?.quotas||[]).map(x=>`<td style="text-align:center" title="${esc(x.phase)}">${x.quota?`<b>${x.quota}</b>`:'<span class="note">·</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const autres=D.jours.filter(x=>x.fichier!==auj);
+  $("#historique").innerHTML=autres.length?autres.map(j=>`<details style="border-top:1px solid var(--ligne);padding:10px 0"><summary style="cursor:pointer;font-weight:600">${fr(j.date)}${j.essai?" (essai)":""} · ${j.envois.filter(e=>e.fait&&/envoye|invitation/.test(e.resultat||"")).length} envoyé(s) sur ${j.envois.length}</summary><div style="margin-top:10px">${tableEnvois(j,false)}</div></details>`).join(""):`<div class="vide">Pas encore d'historique.</div>`}
+
+function reglages(){const auj=jourLocal(new Date());
+  $("#regl-res").innerHTML=RES.map(r=>{const c=D.comptes[r]||{},main=c.par_jour_force!=null,je=c.jours_envoi||[1,2,3,4,5];
+    return `<div class="carte" data-res="${r}"><div class="res"><div class="pastille p-${r}">${INIT[r]}</div><b>${NOMS[r]}</b>
+      <label class="bascule" style="margin-left:auto"><input type="checkbox" data-k="actif" ${c.actif===false?"":"checked"}><span>${c.actif===false?"Arrêté":"En marche"}</span></label></div>
+      <div class="champs"><label class="champ">Début de la chauffe<input type="date" data-k="chauffe_debut" value="${c.chauffe_debut||""}"></label>
+      <label class="champ">Jours de chauffe<input type="number" min="0" max="60" data-k="chauffe_jours" value="${c.chauffe_jours??7}"></label></div>
+      <p class="note" style="margin:-4px 0 8px">Premier message prévu : <b>${fr(premierEnvoi(r))||"pas avant la fin de la chauffe"}</b></p>
+      <div class="mode"><label><input type="radio" name="mode-${r}" value="auto" ${main?"":"checked"}>Automatique (paliers)</label><label><input type="radio" name="mode-${r}" value="main" ${main?"checked":""}>À la main</label></div>
+      <div class="manuel" style="display:${main?"block":"none"}"><div class="champs"><label class="champ">Messages par jour<input type="number" min="0" max="${D.rythme.plafond_par_jour}" data-k="par_jour_force" value="${c.par_jour_force??1}"></label></div>
+      <div class="champ">Jours d'envoi<div class="jours">${JS.map((l,i)=>`<label><input type="checkbox" value="${i+1}" ${je.includes(i+1)?"checked":""}>${l}</label>`).join("")}</div></div></div>
+      <div class="champs"><label class="champ">Pause jusqu'au (inclus)<input type="date" data-k="pause_jusqu_au" value="${c.pause_jusqu_au||""}"></label><div class="champ">&nbsp;${c.pause_jusqu_au&&c.pause_jusqu_au>=auj?`<button class="btn petit" data-reprendre>Reprendre maintenant</button>`:""}</div></div>
+      <button class="btn prim" data-sauver>Enregistrer ${NOMS[r]}</button></div>`}).join("");
+  document.querySelectorAll("#regl-res input[type=radio]").forEach(i=>i.onchange=()=>{i.closest(".carte").querySelector(".manuel").style.display=i.value==="main"&&i.checked?"block":"none"});
+  document.querySelectorAll("#regl-res [data-sauver]").forEach(b=>b.onclick=()=>sauverCompte(b.closest(".carte")));
+  document.querySelectorAll("#regl-res [data-reprendre]").forEach(b=>b.onclick=()=>{b.closest(".carte").querySelector('[data-k="pause_jusqu_au"]').value="";sauverCompte(b.closest(".carte"))});
+  document.querySelectorAll("#regl-res [data-k=actif]").forEach(i=>i.onchange=()=>{i.nextElementSibling.textContent=i.checked?"En marche":"Arrêté";sauverCompte(i.closest(".carte"))});
+  $("#paliers").innerHTML=D.rythme.semaines.map(p=>`<tr><td><input type="number" min="1" value="${p.jusqu_a_semaine}" style="width:90px"></td><td><input type="number" min="0" value="${p.par_jour}" style="width:90px"></td><td><select><option value="3" ${p.jours_par_semaine===3?"selected":""}>3 jours</option><option value="5" ${p.jours_par_semaine===5?"selected":""}>5 jours</option></select></td></tr>`).join("");
+  $("#plafond").value=D.rythme.plafond_par_jour}
+async function sauverCompte(c){const r=c.dataset.res,g=k=>c.querySelector(`[data-k="${k}"]`),main=c.querySelector(`input[name="mode-${r}"]:checked`).value==="main";
+  const v={actif:g("actif").checked,chauffe_debut:g("chauffe_debut").value,chauffe_jours:+g("chauffe_jours").value,pause_jusqu_au:g("pause_jusqu_au").value,
+    par_jour_force:main?+g("par_jour_force").value:null,jours_envoi:main?[...c.querySelectorAll(".jours input:checked")].map(x=>+x.value):null};
+  try{await api("/api/reglages",{comptes:{[r]:v}});toast(NOMS[r]+" : réglages enregistrés");charger()}catch(e){toast("Erreur : "+e.message)}}
+$("#sauver-paliers").onclick=async()=>{const semaines=[...$("#paliers").rows].map(tr=>{const i=tr.querySelectorAll("input,select");return{jusqu_a_semaine:+i[0].value,par_jour:+i[1].value,jours_par_semaine:+i[2].value}});
+  try{await api("/api/reglages",{rythme:{semaines,plafond_par_jour:+$("#plafond").value}});toast("Paliers enregistrés");charger()}catch(e){toast("Erreur : "+e.message)}};
+
+function messagesVue(){const m=D.messages.medical||{};if(document.activeElement?.tagName==="TEXTAREA")return;$("#m-premier").value=m.premier||"";$("#m-relance").value=m.relance||"";$("#m-delai").value=D.messages.relance_apres_jours||5}
+$("#sauver-messages").onclick=async()=>{try{await api("/api/messages",{medical:{premier:$("#m-premier").value,relance:$("#m-relance").value},relance_apres_jours:+$("#m-delai").value});toast("Messages enregistrés");charger()}catch(e){toast("Erreur : "+e.message)}};
+
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-envoi]");if(!b)return;const[f,n,ret]=b.dataset.envoi.split("|");
+  try{await api("/api/envoi",{fichier:f,n:+n,retire:ret==="1"});toast(ret==="1"?"Message retiré : il ne partira pas":"Message remis dans la liste");charger()}catch(err){toast("Erreur : "+err.message)}});
+
+let tempo;["#f-q","#f-secteur","#f-ville","#f-reseau","#f-statut"].forEach(s=>$(s).addEventListener("input",()=>{clearTimeout(tempo);tempo=setTimeout(()=>{page=0;chargerProspects()},250)}));
+async function chargerProspects(){const p=new URLSearchParams({q:$("#f-q").value,secteur:$("#f-secteur").value,ville:$("#f-ville").value,reseau:$("#f-reseau").value,statut:$("#f-statut").value,page});
+  const d=await api("/api/prospects?"+p);const ST={a_contacter:["À contacter",""],contacte:["Contacté","bleu"],repondu:["A répondu","ok"],exclu:["Exclu","ko"]};
+  $("#lignes").innerHTML=d.lignes.length?d.lignes.map(x=>`<tr><td><input type="checkbox" data-id="${x.id}" ${sel.has(x.id)?"checked":""}></td>
+    <td><b>${esc(x.nom)}</b><div class="note">${esc(x.contact||"")}${x.role?" · "+esc(x.role):""}</div></td><td>${esc(x.ville||"")}</td><td>${esc(x.secteur||"")}</td>
+    <td>${RES.filter(r=>x[r]).map(r=>`${LIGNE?NOMS[r]:`<a class="lien" target="_blank" rel="noopener" href="${lienRes(r,x[r])}">${NOMS[r]}</a>`}${x.suivi[r]?` <span class="note">(${esc(x.suivi[r])})</span>`:""}`).join("<br>")||'<span class="note">aucun</span>'}</td>
+    <td><span class="etiq ${ST[x.statut][1]}">${ST[x.statut][0]}</span></td>
+    <td><button class="btn petit ${x.exclu?"":"rouge"}" data-excl="${x.id}|${x.exclu?0:1}">${x.exclu?"Remettre":"Exclure"}</button></td></tr>`).join(""):`<tr><td colspan="7" class="vide">Aucun prospect avec ces filtres.</td></tr>`;
+  $("#pg-info").textContent=`${d.total} prospect${d.total>1?"s":""} · page ${page+1} sur ${Math.max(1,Math.ceil(d.total/50))}`;$("#pg-prec").disabled=page===0;$("#pg-suiv").disabled=(page+1)*50>=d.total;majSel()}
+function lienRes(r,v){if(/^https?:/.test(v))return v;return r==="instagram"?"https://www.instagram.com/"+v:r==="tiktok"?"https://www.tiktok.com/@"+v:"https://www.linkedin.com/search/results/all/?keywords="+encodeURIComponent(v)}
+$("#pg-prec").onclick=()=>{page--;chargerProspects()};$("#pg-suiv").onclick=()=>{page++;chargerProspects()};
+$("#lignes").addEventListener("change",e=>{if(e.target.dataset.id){e.target.checked?sel.add(e.target.dataset.id):sel.delete(e.target.dataset.id);majSel()}});
+$("#tout-sel").onchange=e=>{document.querySelectorAll("#lignes [data-id]").forEach(c=>{c.checked=e.target.checked;e.target.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id)});majSel()};
+function majSel(){$("#nb-sel").textContent=sel.size+" sélectionné"+(sel.size>1?"s":"")}
+async function exclure(ids,ex){try{await api("/api/prospect",{ids,exclu:ex});toast(ex?`${ids.length} prospect(s) exclu(s) : le robot ne les contactera pas`:`${ids.length} prospect(s) remis`);sel.clear();chargerProspects();charger()}catch(e){toast("Erreur : "+e.message)}}
+$("#lignes").addEventListener("click",e=>{const b=e.target.closest("[data-excl]");if(b){const[id,ex]=b.dataset.excl.split("|");exclure([id],ex==="1")}});
+$("#excl-sel").onclick=()=>sel.size&&exclure([...sel],true);$("#incl-sel").onclick=()=>sel.size&&exclure([...sel],false);
+
+if(LIGNE){document.body.classList.add("lecture");document.querySelectorAll('nav a[data-v="journal"]').forEach(a=>a.remove());
+  const ouvrir=async mot=>{try{DATA=await dechiffrer(mot);sessionStorage.setItem("tdb-mdp",mot);$("#verrou").remove();vue();charger()}catch(e){$("#verrou-err").textContent="Mot de passe incorrect."}};
+  $("#verrou-form").addEventListener("submit",e=>{e.preventDefault();ouvrir($("#verrou-mdp").value)});
+  const m=sessionStorage.getItem("tdb-mdp");if(m)ouvrir(m)}else{$("#verrou").remove();
+vue();charger().catch(e=>{document.querySelector("main").innerHTML=`<div class="carte vide">Le tableau de bord ne trouve pas le robot (${esc(e.message)}). Relance « Tableau de bord prospection » depuis le bureau.</div>`})}
+setInterval(()=>{if(!document.querySelector("#regl-res :focus"))charger().catch(()=>{})},60000);
+</script>
+</body>
+</html>
